@@ -129,12 +129,88 @@ def _inject_minimal_css() -> None:
             min-height: 34px !important;
             box-shadow: none !important;
         }
+        [data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {
+            display: flex;
+            flex-direction: column;
+            min-height: calc(100vh - 2.2rem);
+        }
+        [data-testid="stSidebar"] [data-testid="stVerticalBlock"] {
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+        }
+        [data-testid="stSidebar"] [data-testid="stVerticalBlock"] > div:last-child {
+            margin-top: auto !important;
+        }
+        .sidebar-card {
+            margin-top: 12px;
+            padding: 10px 11px;
+            border-radius: 10px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            font-size: 0.74rem;
+            color: #334155;
+        }
+        .sidebar-card-title {
+            font-size: 0.64rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: #64748b;
+            margin-bottom: 7px;
+        }
+        .sidebar-kv {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 5px;
+            font-size: 0.73rem;
+            color: #475569;
+        }
+        .sidebar-kv strong {
+            color: #0f172a;
+            font-weight: 600;
+        }
+        .sidebar-bar-track {
+            width: 100%;
+            height: 6px;
+            border-radius: 999px;
+            background: #e2e8f0;
+            overflow: hidden;
+            margin: 4px 0 7px 0;
+        }
+        .sidebar-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #2563eb 0%, #3b82f6 100%);
+        }
+        .sidebar-flow-item {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 0.72rem;
+            color: #475569;
+            margin-top: 4px;
+        }
+        .flow-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 999px;
+            background: #3b82f6;
+            flex-shrink: 0;
+        }
+        .flow-dot-green {
+            background: #10b981;
+        }
+        .sidebar-footer-wrap {
+            margin-top: auto;
+            padding-top: 12px;
+        }
         .sidebar-sparkline {
-            margin: 14px 4px 6px 4px;
+            margin: 4px 4px 8px 4px;
             text-align: center;
         }
         .sidebar-status {
-            margin-top: 6px;
             padding-top: 10px;
             border-top: 1px solid #f1f5f9;
             font-size: 0.72rem;
@@ -557,27 +633,62 @@ def _render_sidebar(state: dict) -> None:
                 st.session_state["active_page"] = page_key
                 st.rerun()
 
+        kpis = state["kpis"]
+        recon_df = state["recon_df"]
+        matched_n = int((recon_df["status"] == "MATCHED").sum()) if not recon_df.empty else 0
+        total_n = int(len(recon_df))
+        quarantine_n = int(len(state["staging"].quarantine_df))
+        rbac_n = int(kpis.access_violations_count)
+        api_n = int(len(state["api_calls"]))
+
         st.markdown(
             f"""
-            <div class="sidebar-sparkline">
-              <svg viewBox="0 0 180 62" width="100%" height="56" xmlns="http://www.w3.org/2000/svg">
-                <rect x="8" y="42" width="14" height="16" rx="2.5" fill="#e2e8f0"/>
-                <rect x="28" y="37" width="14" height="21" rx="2.5" fill="#dbeafe"/>
-                <rect x="48" y="31" width="14" height="27" rx="2.5" fill="#dbeafe"/>
-                <rect x="68" y="27" width="14" height="31" rx="2.5" fill="#bfdbfe"/>
-                <rect x="88" y="33" width="14" height="25" rx="2.5" fill="#bfdbfe"/>
-                <rect x="108" y="23" width="14" height="35" rx="2.5" fill="#93c5fd"/>
-                <rect x="128" y="18" width="14" height="40" rx="2.5" fill="#93c5fd"/>
-                <rect x="148" y="13" width="14" height="45" rx="2.5" fill="#60a5fa"/>
-                <polyline points="14,35 35,30 55,23 75,18 95,24 115,15 135,10 155,5"
-                  fill="none" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                <polyline points="150,5 155,5 155,10"
-                  fill="none" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
+            <div class="sidebar-card">
+              <div class="sidebar-card-title">Control Health</div>
+              <div class="sidebar-kv" style="margin-top:0;">
+                <span>Match Rate</span>
+                <strong>{kpis.match_rate_pct:.1f}%</strong>
+              </div>
+              <div class="sidebar-bar-track">
+                <div class="sidebar-bar-fill" style="width:{min(max(kpis.match_rate_pct, 0.0), 100.0):.1f}%;"></div>
+              </div>
+              <div class="sidebar-kv"><span>Clean Keys</span><strong>{matched_n} / {total_n}</strong></div>
+              <div class="sidebar-kv"><span>Quarantined</span><strong>{quarantine_n} rows</strong></div>
+              <div class="sidebar-kv"><span>RBAC Alerts</span><strong>{rbac_n}</strong></div>
             </div>
-            <div class="sidebar-status">
-              <div><span class="status-dot"></span><strong>System Online</strong></div>
-              <div style="margin-top:3px;">Last Sync:<br/>{html.escape(state['last_run_utc'])}</div>
+            <div class="sidebar-card">
+              <div class="sidebar-card-title">Pipeline Architecture</div>
+              <div class="sidebar-flow-item"><span class="flow-dot"></span>SQLite ERP Truth</div>
+              <div class="sidebar-flow-item"><span class="flow-dot"></span>Python ETL Gates</div>
+              <div class="sidebar-flow-item"><span class="flow-dot"></span>Anaplan REST API v2 ({api_n})</div>
+              <div class="sidebar-flow-item"><span class="flow-dot flow-dot-green"></span>Variance &amp; RBAC Audit</div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        st.markdown(
+            f"""
+            <div class="sidebar-footer-wrap">
+              <div class="sidebar-sparkline">
+                <svg viewBox="0 0 180 54" width="100%" height="48" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="8" y="36" width="14" height="14" rx="2.5" fill="#e2e8f0"/>
+                  <rect x="28" y="32" width="14" height="18" rx="2.5" fill="#dbeafe"/>
+                  <rect x="48" y="27" width="14" height="23" rx="2.5" fill="#dbeafe"/>
+                  <rect x="68" y="23" width="14" height="27" rx="2.5" fill="#bfdbfe"/>
+                  <rect x="88" y="28" width="14" height="22" rx="2.5" fill="#bfdbfe"/>
+                  <rect x="108" y="19" width="14" height="31" rx="2.5" fill="#93c5fd"/>
+                  <rect x="128" y="14" width="14" height="36" rx="2.5" fill="#93c5fd"/>
+                  <rect x="148" y="10" width="14" height="40" rx="2.5" fill="#60a5fa"/>
+                  <polyline points="14,30 35,25 55,19 75,15 95,20 115,12 135,8 155,4"
+                    fill="none" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <polyline points="150,4 155,4 155,9"
+                    fill="none" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div class="sidebar-status">
+                <div><span class="status-dot"></span><strong>System Online</strong></div>
+                <div style="margin-top:3px;">Last Sync: {html.escape(state['last_run_utc'])}</div>
+              </div>
             </div>
             """,
             unsafe_allow_html=True,
