@@ -164,15 +164,16 @@ def _inject_minimal_css() -> None:
             gap: 12px;
         }
         .minimal-title {
-            font-size: 1.48rem;
+            font-size: 1.36rem;
             font-weight: 700;
             color: #0f172a;
             letter-spacing: -0.02em;
             margin: 0;
-            line-height: 1.15;
+            line-height: 1.18;
+            white-space: nowrap;
         }
         .minimal-sub {
-            font-size: 0.79rem;
+            font-size: 0.77rem;
             color: #64748b;
             margin-top: 4px;
         }
@@ -290,25 +291,26 @@ def _inject_minimal_css() -> None:
         }
         .kpi-pastel {
             border-radius: 12px;
-            padding: 12px 13px;
+            padding: 11px 11px;
             border: 1px solid rgba(148, 163, 184, 0.22);
             box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 9px;
+            min-width: 0;
         }
         .kpi-blue { background: linear-gradient(135deg, #f8fbff 0%, #eff6ff 100%); }
         .kpi-mint { background: linear-gradient(135deg, #f7fefc 0%, #ecfdf5 100%); }
         .kpi-violet { background: linear-gradient(135deg, #faf8ff 0%, #f5f3ff 100%); }
         .kpi-amber { background: linear-gradient(135deg, #fffdf7 0%, #fffbeb 100%); }
         .kpi-icon {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.02rem;
+            font-size: 0.96rem;
             flex-shrink: 0;
         }
         .ico-blue { background: #dbeafe; color: #2563eb; }
@@ -316,7 +318,7 @@ def _inject_minimal_css() -> None:
         .ico-violet { background: #ede9fe; color: #7c3aed; }
         .ico-amber { background: #fef3c7; color: #d97706; }
         .kpi-num {
-            font-size: 1.14rem;
+            font-size: clamp(0.96rem, 1.28vw, 1.08rem);
             font-weight: 700;
             color: #0f172a;
             font-variant-numeric: tabular-nums;
@@ -728,7 +730,7 @@ def _render_overview_page(state: dict) -> None:
         unsafe_allow_html=True,
     )
 
-    ch1, ch2, ch3 = st.columns([1.05, 0.78, 1.17], gap="small")
+    ch1, ch2, ch3 = st.columns([1.0, 0.88, 1.12], gap="small")
     with ch1:
         with st.container(border=True):
             st.markdown('<div class="chart-card-title">Regional SQL vs. Anaplan Spoke Rollup</div>', unsafe_allow_html=True)

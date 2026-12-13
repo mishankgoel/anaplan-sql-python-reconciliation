@@ -164,7 +164,7 @@ def build_plotly_variance_figure(recon_df: pd.DataFrame) -> go.Figure:
     )
     fig.add_hline(y=0.0, line_color="#cbd5e1", line_width=1)
     fig.update_layout(**BASE_PLOTLY_LAYOUT, height=265, showlegend=True)
-    fig.update_xaxes(showgrid=False, tickangle=0)
+    fig.update_xaxes(showgrid=False, tickangle=0, tickfont=dict(size=9.5))
     fig.update_yaxes(showgrid=True, gridcolor="#f1f5f9", zeroline=False)
     return fig
 
@@ -310,9 +310,9 @@ def build_plotly_account_breakdown_figure(recon_df: pd.DataFrame) -> go.Figure:
         height=265,
         barmode="group",
     )
-    fig.update_layout(margin=dict(l=98, r=12, t=14, b=52))
-    fig.update_xaxes(tickfont=dict(size=10))
-    fig.update_yaxes(tickfont=dict(size=10.5))
+    fig.update_layout(margin=dict(l=94, r=12, t=14, b=52))
+    fig.update_xaxes(tickfont=dict(size=9.5), nticks=4)
+    fig.update_yaxes(tickfont=dict(size=10))
     fig.update_layout(
         legend=dict(
             orientation="h",
