@@ -77,28 +77,29 @@ def _inject_minimal_css() -> None:
             border-right: 1px solid #e2e8f0;
         }
         [data-testid="stSidebar"] .block-container {
-            padding-top: 1.0rem;
+            padding-top: 0.65rem;
             padding-left: 0.85rem;
             padding-right: 0.85rem;
+            padding-bottom: 0.75rem;
         }
         .sidebar-brand {
-            padding: 2px 2px 10px 2px;
-            margin-bottom: 8px;
+            padding: 0 2px 8px 2px;
+            margin-bottom: 4px;
             border-bottom: 1px solid #f1f5f9;
         }
         .sidebar-logo {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             font-weight: 800;
             color: #2563eb;
             letter-spacing: -0.02em;
             line-height: 1.1;
         }
         .sidebar-name {
-            font-size: 0.86rem;
+            font-size: 0.84rem;
             font-weight: 700;
             color: #0f172a;
-            margin-top: 3px;
-            line-height: 1.25;
+            margin-top: 2px;
+            line-height: 1.2;
         }
         /* Sidebar Nav Buttons */
         [data-testid="stSidebar"] [data-testid="stBaseButton-secondary"] {
@@ -106,11 +107,11 @@ def _inject_minimal_css() -> None:
             border: 1px solid transparent !important;
             color: #475569 !important;
             justify-content: flex-start !important;
-            font-size: 0.83rem !important;
+            font-size: 0.82rem !important;
             font-weight: 500 !important;
             border-radius: 8px !important;
-            padding: 0.36rem 0.65rem !important;
-            min-height: 34px !important;
+            padding: 0.24rem 0.6rem !important;
+            min-height: 30px !important;
             box-shadow: none !important;
         }
         [data-testid="stSidebar"] [data-testid="stBaseButton-secondary"]:hover {
@@ -122,49 +123,50 @@ def _inject_minimal_css() -> None:
             border: 1px solid #dbeafe !important;
             color: #2563eb !important;
             justify-content: flex-start !important;
-            font-size: 0.83rem !important;
+            font-size: 0.82rem !important;
             font-weight: 600 !important;
             border-radius: 8px !important;
-            padding: 0.36rem 0.65rem !important;
-            min-height: 34px !important;
+            padding: 0.24rem 0.6rem !important;
+            min-height: 30px !important;
             box-shadow: none !important;
         }
         [data-testid="stSidebar"] [data-testid="stSidebarUserContent"] {
             display: flex;
             flex-direction: column;
-            min-height: calc(100vh - 2.2rem);
+            min-height: calc(100vh - 1.5rem);
         }
         [data-testid="stSidebar"] [data-testid="stVerticalBlock"] {
             flex: 1 1 auto;
             display: flex;
             flex-direction: column;
+            gap: 0.35rem !important;
         }
         [data-testid="stSidebar"] [data-testid="stVerticalBlock"] > div:last-child {
             margin-top: auto !important;
         }
         .sidebar-card {
-            margin-top: 12px;
-            padding: 10px 11px;
+            margin-top: 6px;
+            padding: 8px 10px;
             border-radius: 10px;
             background: #f8fafc;
             border: 1px solid #e2e8f0;
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             color: #334155;
         }
         .sidebar-card-title {
-            font-size: 0.64rem;
+            font-size: 0.62rem;
             font-weight: 700;
             text-transform: uppercase;
             letter-spacing: 0.07em;
             color: #64748b;
-            margin-bottom: 7px;
+            margin-bottom: 5px;
         }
         .sidebar-kv {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-top: 5px;
-            font-size: 0.73rem;
+            margin-top: 3px;
+            font-size: 0.72rem;
             color: #475569;
         }
         .sidebar-kv strong {
@@ -173,11 +175,11 @@ def _inject_minimal_css() -> None:
         }
         .sidebar-bar-track {
             width: 100%;
-            height: 6px;
+            height: 5px;
             border-radius: 999px;
             background: #e2e8f0;
             overflow: hidden;
-            margin: 4px 0 7px 0;
+            margin: 3px 0 5px 0;
         }
         .sidebar-bar-fill {
             height: 100%;
@@ -187,10 +189,10 @@ def _inject_minimal_css() -> None:
         .sidebar-flow-item {
             display: flex;
             align-items: center;
-            gap: 7px;
-            font-size: 0.72rem;
+            gap: 6px;
+            font-size: 0.71rem;
             color: #475569;
-            margin-top: 4px;
+            margin-top: 3px;
         }
         .flow-dot {
             width: 6px;
@@ -204,16 +206,16 @@ def _inject_minimal_css() -> None:
         }
         .sidebar-footer-wrap {
             margin-top: auto;
-            padding-top: 12px;
+            padding-top: 6px;
         }
         .sidebar-sparkline {
-            margin: 4px 4px 8px 4px;
+            margin: 2px 4px 6px 4px;
             text-align: center;
         }
         .sidebar-status {
-            padding-top: 10px;
+            padding-top: 8px;
             border-top: 1px solid #f1f5f9;
-            font-size: 0.72rem;
+            font-size: 0.71rem;
             color: #64748b;
         }
         .status-dot {
@@ -272,14 +274,14 @@ def _inject_minimal_css() -> None:
         .header-pills-row {
             display: flex;
             align-items: center;
-            flex-wrap: wrap;
+            flex-wrap: nowrap;
             justify-content: flex-end;
-            gap: 7px;
+            gap: 6px;
         }
         .soft-pill {
-            font-size: 0.72rem;
+            font-size: 0.69rem;
             font-weight: 600;
-            padding: 4px 10px;
+            padding: 3px 9px;
             border-radius: 999px;
             background: #f8fafc;
             border: 1px solid #e2e8f0;
@@ -670,7 +672,7 @@ def _render_sidebar(state: dict) -> None:
             f"""
             <div class="sidebar-footer-wrap">
               <div class="sidebar-sparkline">
-                <svg viewBox="0 0 180 54" width="100%" height="48" xmlns="http://www.w3.org/2000/svg">
+                <svg viewBox="0 0 180 54" width="100%" height="38" xmlns="http://www.w3.org/2000/svg">
                   <rect x="8" y="36" width="14" height="14" rx="2.5" fill="#e2e8f0"/>
                   <rect x="28" y="32" width="14" height="18" rx="2.5" fill="#dbeafe"/>
                   <rect x="48" y="27" width="14" height="23" rx="2.5" fill="#dbeafe"/>

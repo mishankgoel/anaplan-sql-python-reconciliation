@@ -311,7 +311,7 @@ def build_plotly_account_breakdown_figure(recon_df: pd.DataFrame) -> go.Figure:
         barmode="group",
     )
     fig.update_layout(margin=dict(l=94, r=12, t=14, b=52))
-    fig.update_xaxes(tickfont=dict(size=9.5), nticks=4)
+    fig.update_xaxes(tickfont=dict(size=9.5), dtick=400000)
     fig.update_yaxes(tickfont=dict(size=10))
     fig.update_layout(
         legend=dict(
