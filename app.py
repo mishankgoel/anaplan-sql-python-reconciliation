@@ -208,10 +208,6 @@ def _inject_minimal_css() -> None:
             margin-top: auto;
             padding-top: 6px;
         }
-        .sidebar-sparkline {
-            margin: 2px 4px 6px 4px;
-            text-align: center;
-        }
         .sidebar-status {
             padding-top: 8px;
             border-top: 1px solid #f1f5f9;
@@ -671,22 +667,6 @@ def _render_sidebar(state: dict) -> None:
         st.markdown(
             f"""
             <div class="sidebar-footer-wrap">
-              <div class="sidebar-sparkline">
-                <svg viewBox="0 0 180 54" width="100%" height="38" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="8" y="36" width="14" height="14" rx="2.5" fill="#e2e8f0"/>
-                  <rect x="28" y="32" width="14" height="18" rx="2.5" fill="#dbeafe"/>
-                  <rect x="48" y="27" width="14" height="23" rx="2.5" fill="#dbeafe"/>
-                  <rect x="68" y="23" width="14" height="27" rx="2.5" fill="#bfdbfe"/>
-                  <rect x="88" y="28" width="14" height="22" rx="2.5" fill="#bfdbfe"/>
-                  <rect x="108" y="19" width="14" height="31" rx="2.5" fill="#93c5fd"/>
-                  <rect x="128" y="14" width="14" height="36" rx="2.5" fill="#93c5fd"/>
-                  <rect x="148" y="10" width="14" height="40" rx="2.5" fill="#60a5fa"/>
-                  <polyline points="14,30 35,25 55,19 75,15 95,20 115,12 135,8 155,4"
-                    fill="none" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                  <polyline points="150,4 155,4 155,9"
-                    fill="none" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </div>
               <div class="sidebar-status">
                 <div><span class="status-dot"></span><strong>System Online</strong></div>
                 <div style="margin-top:3px;">Last Sync: {html.escape(state['last_run_utc'])}</div>
