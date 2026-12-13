@@ -18,17 +18,17 @@ BASE_PLOTLY_LAYOUT = dict(
     template="plotly_white",
     paper_bgcolor="#ffffff",
     plot_bgcolor="#ffffff",
-    font=dict(color="#334155", family="Inter, -apple-system, BlinkMacSystemFont, sans-serif", size=11.5),
-    margin=dict(l=16, r=14, t=26, b=58),
+    font=dict(color="#334155", family="Inter, -apple-system, BlinkMacSystemFont, sans-serif", size=11),
+    margin=dict(l=14, r=10, t=14, b=52),
     legend=dict(
         orientation="h",
         yanchor="top",
-        y=-0.18,
+        y=-0.22,
         xanchor="center",
         x=0.5,
         bgcolor="rgba(255,255,255,0)",
         borderwidth=0,
-        font=dict(size=11),
+        font=dict(size=10.5),
     ),
 )
 
@@ -139,7 +139,7 @@ def build_plotly_regional_rollup_figure(recon_df: pd.DataFrame) -> go.Figure:
             hovertemplate="$%{y:,.2f}<extra>Anaplan Spoke</extra>",
         )
     )
-    fig.update_layout(**BASE_PLOTLY_LAYOUT, height=310, barmode="group")
+    fig.update_layout(**BASE_PLOTLY_LAYOUT, height=265, barmode="group")
     fig.update_xaxes(showgrid=False, tickangle=0)
     fig.update_yaxes(showgrid=True, gridcolor="#f1f5f9", zeroline=False)
     return fig
@@ -163,7 +163,7 @@ def build_plotly_variance_figure(recon_df: pd.DataFrame) -> go.Figure:
         )
     )
     fig.add_hline(y=0.0, line_color="#cbd5e1", line_width=1)
-    fig.update_layout(**BASE_PLOTLY_LAYOUT, height=310, showlegend=True)
+    fig.update_layout(**BASE_PLOTLY_LAYOUT, height=265, showlegend=True)
     fig.update_xaxes(showgrid=False, tickangle=0)
     fig.update_yaxes(showgrid=True, gridcolor="#f1f5f9", zeroline=False)
     return fig
@@ -307,20 +307,22 @@ def build_plotly_account_breakdown_figure(recon_df: pd.DataFrame) -> go.Figure:
     )
     fig.update_layout(
         **BASE_PLOTLY_LAYOUT,
-        height=320,
+        height=265,
         barmode="group",
     )
-    fig.update_layout(margin=dict(l=118, r=18, t=22, b=66))
+    fig.update_layout(margin=dict(l=98, r=12, t=14, b=52))
+    fig.update_xaxes(tickfont=dict(size=10))
+    fig.update_yaxes(tickfont=dict(size=10.5))
     fig.update_layout(
         legend=dict(
             orientation="h",
             yanchor="top",
-            y=-0.20,
+            y=-0.22,
             xanchor="center",
             x=0.5,
             bgcolor="rgba(255,255,255,0)",
             borderwidth=0,
-            font=dict(size=11),
+            font=dict(size=10.5),
         )
     )
     fig.update_xaxes(showgrid=True, gridcolor="#f1f5f9", tickangle=0, nticks=5)

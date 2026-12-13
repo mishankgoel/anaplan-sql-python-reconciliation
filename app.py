@@ -59,40 +59,46 @@ def _inject_minimal_css() -> None:
     st.markdown(
         """
         <style>
-        .block-container {
-            max-width: 1280px;
-            padding-top: 3.35rem;
-            padding-bottom: 1.5rem;
+        [data-testid="stHeader"] {
+            background: transparent !important;
         }
-        /* Clean White Left Sidebar */
+        .block-container {
+            max-width: 1360px;
+            padding-top: 2.35rem;
+            padding-left: 1.5rem;
+            padding-right: 1.5rem;
+            padding-bottom: 1.25rem;
+        }
+        /* Compact Clean White Left Sidebar */
         [data-testid="stSidebar"] {
+            min-width: 222px !important;
+            max-width: 222px !important;
             background-color: #ffffff;
             border-right: 1px solid #e2e8f0;
         }
         [data-testid="stSidebar"] .block-container {
-            padding-top: 1.2rem;
+            padding-top: 1.0rem;
+            padding-left: 0.85rem;
+            padding-right: 0.85rem;
         }
         .sidebar-brand {
-            padding: 4px 2px 14px 2px;
-            margin-bottom: 10px;
+            padding: 2px 2px 10px 2px;
+            margin-bottom: 8px;
             border-bottom: 1px solid #f1f5f9;
         }
         .sidebar-logo {
-            font-size: 1.35rem;
+            font-size: 1.25rem;
             font-weight: 800;
             color: #2563eb;
             letter-spacing: -0.02em;
             line-height: 1.1;
         }
         .sidebar-name {
-            font-size: 0.92rem;
+            font-size: 0.86rem;
             font-weight: 700;
             color: #0f172a;
-            margin-top: 4px;
-        }
-        .sidebar-sub {
-            font-size: 0.74rem;
-            color: #64748b;
+            margin-top: 3px;
+            line-height: 1.25;
         }
         /* Sidebar Nav Buttons */
         [data-testid="stSidebar"] [data-testid="stBaseButton-secondary"] {
@@ -100,8 +106,11 @@ def _inject_minimal_css() -> None:
             border: 1px solid transparent !important;
             color: #475569 !important;
             justify-content: flex-start !important;
+            font-size: 0.83rem !important;
             font-weight: 500 !important;
             border-radius: 8px !important;
+            padding: 0.36rem 0.65rem !important;
+            min-height: 34px !important;
             box-shadow: none !important;
         }
         [data-testid="stSidebar"] [data-testid="stBaseButton-secondary"]:hover {
@@ -113,15 +122,22 @@ def _inject_minimal_css() -> None:
             border: 1px solid #dbeafe !important;
             color: #2563eb !important;
             justify-content: flex-start !important;
+            font-size: 0.83rem !important;
             font-weight: 600 !important;
             border-radius: 8px !important;
+            padding: 0.36rem 0.65rem !important;
+            min-height: 34px !important;
             box-shadow: none !important;
         }
+        .sidebar-sparkline {
+            margin: 14px 4px 6px 4px;
+            text-align: center;
+        }
         .sidebar-status {
-            margin-top: 24px;
-            padding-top: 14px;
+            margin-top: 6px;
+            padding-top: 10px;
             border-top: 1px solid #f1f5f9;
-            font-size: 0.76rem;
+            font-size: 0.72rem;
             color: #64748b;
         }
         .status-dot {
@@ -132,27 +148,23 @@ def _inject_minimal_css() -> None:
             background: #10b981;
             margin-right: 6px;
         }
-        /* Main Top Editorial Header */
-        .minimal-header {
+        /* Main Top Header Card (Minimal & Elegant Reference Match) */
+        .minimal-header-card {
+            background: radial-gradient(circle at 86% 15%, rgba(219, 234, 254, 0.55) 0%, #ffffff 56%);
+            border: 1px solid #e6edf5;
+            border-radius: 14px;
+            padding: 14px 18px 12px 18px;
+            margin-bottom: 6px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.025);
+        }
+        .header-top-row {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            flex-wrap: wrap;
             gap: 12px;
-            padding-bottom: 14px;
-            margin-bottom: 16px;
-            border-bottom: 1px solid #e2e8f0;
-        }
-        .minimal-kicker {
-            font-size: 0.72rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: #2563eb;
-            margin-bottom: 4px;
         }
         .minimal-title {
-            font-size: 1.62rem;
+            font-size: 1.48rem;
             font-weight: 700;
             color: #0f172a;
             letter-spacing: -0.02em;
@@ -160,72 +172,130 @@ def _inject_minimal_css() -> None:
             line-height: 1.15;
         }
         .minimal-sub {
-            font-size: 0.84rem;
+            font-size: 0.79rem;
             color: #64748b;
             margin-top: 4px;
         }
-        .header-right {
+        .header-right-col {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+        }
+        .header-icons-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .bell-icon {
+            color: #475569;
+            font-size: 0.95rem;
+            line-height: 1;
+        }
+        .header-pills-row {
             display: flex;
             align-items: center;
             flex-wrap: wrap;
-            gap: 8px;
+            justify-content: flex-end;
+            gap: 7px;
         }
         .soft-pill {
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 600;
-            padding: 5px 11px;
+            padding: 4px 10px;
             border-radius: 999px;
-            background: #ffffff;
+            background: #f8fafc;
             border: 1px solid #e2e8f0;
             color: #475569;
+            white-space: nowrap;
         }
         .soft-pill-green {
             background: #ecfdf5;
-            border-color: #a7f3d0;
+            border-color: #bbf7d0;
             color: #047857;
         }
         .soft-pill-amber {
-            background: #fffbeb;
-            border-color: #fde68a;
-            color: #b45309;
+            background: #ecfdf5;
+            border-color: #bbf7d0;
+            color: #065f46;
+        }
+        .soft-pill-violet {
+            background: #f5f3ff;
+            border-color: #ddd6fe;
+            color: #4c1d95;
         }
         .avatar-badge {
-            width: 30px;
-            height: 30px;
+            width: 28px;
+            height: 28px;
             border-radius: 999px;
-            background: #e2e8f0;
-            color: #334155;
-            font-size: 0.74rem;
+            background: #334155;
+            color: #ffffff;
+            font-size: 0.7rem;
             font-weight: 700;
             display: inline-flex;
             align-items: center;
             justify-content: center;
         }
-        /* Responsive Balanced Pastel KPI Grid: 2x2 at 1280px, 4-across on wide viewports, never 3+1 */
+        /* Clean Horizontal Underline Tabs */
+        .st-key-top_tabs_nav {
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 10px;
+            padding-bottom: 0;
+        }
+        .st-key-top_tabs_nav [data-testid="stBaseButton-secondary"] {
+            background: transparent !important;
+            border: none !important;
+            border-bottom: 2.5px solid transparent !important;
+            border-radius: 0 !important;
+            color: #475569 !important;
+            font-size: 0.82rem !important;
+            font-weight: 500 !important;
+            padding: 5px 2px 8px 2px !important;
+            min-height: 0 !important;
+            box-shadow: none !important;
+            white-space: nowrap !important;
+        }
+        .st-key-top_tabs_nav [data-testid="stBaseButton-secondary"]:hover {
+            color: #0f172a !important;
+        }
+        .st-key-top_tabs_nav [data-testid="stBaseButton-primary"] {
+            background: transparent !important;
+            border: none !important;
+            border-bottom: 2.5px solid #2563eb !important;
+            border-radius: 0 !important;
+            color: #2563eb !important;
+            font-size: 0.82rem !important;
+            font-weight: 600 !important;
+            padding: 5px 2px 8px 2px !important;
+            min-height: 0 !important;
+            box-shadow: none !important;
+            white-space: nowrap !important;
+        }
+        /* Responsive 1x4 Pastel KPI Strip on Desktop */
         .kpi-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 14px;
-            margin: 14px 0 18px 0;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            margin: 10px 0 12px 0;
         }
-        @media (min-width: 1440px) {
+        @media (max-width: 960px) {
             .kpi-grid {
-                grid-template-columns: repeat(4, minmax(0, 1fr));
+                grid-template-columns: repeat(2, minmax(0, 1fr));
             }
         }
-        @media (max-width: 640px) {
+        @media (max-width: 600px) {
             .kpi-grid {
                 grid-template-columns: 1fr;
             }
         }
         .kpi-pastel {
-            border-radius: 14px;
-            padding: 15px 16px;
+            border-radius: 12px;
+            padding: 12px 13px;
             border: 1px solid rgba(148, 163, 184, 0.22);
             box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
             display: flex;
-            align-items: flex-start;
-            gap: 12px;
+            align-items: center;
+            gap: 10px;
         }
         .kpi-blue { background: linear-gradient(135deg, #f8fbff 0%, #eff6ff 100%); }
         .kpi-mint { background: linear-gradient(135deg, #f7fefc 0%, #ecfdf5 100%); }
@@ -238,40 +308,40 @@ def _inject_minimal_css() -> None:
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.05rem;
+            font-size: 1.02rem;
             flex-shrink: 0;
-            margin-top: 2px;
         }
         .ico-blue { background: #dbeafe; color: #2563eb; }
         .ico-mint { background: #d1fae5; color: #059669; }
         .ico-violet { background: #ede9fe; color: #7c3aed; }
         .ico-amber { background: #fef3c7; color: #d97706; }
-        .kpi-lbl {
-            font-size: 0.76rem;
-            font-weight: 600;
-            color: #475569;
-        }
         .kpi-num {
-            font-size: 1.32rem;
+            font-size: 1.14rem;
             font-weight: 700;
             color: #0f172a;
             font-variant-numeric: tabular-nums;
-            line-height: 1.25;
-            margin: 3px 0 3px 0;
+            line-height: 1.18;
             white-space: nowrap;
         }
+        .kpi-lbl {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: #475569;
+            margin-top: 2px;
+        }
         .kpi-sub {
-            font-size: 0.75rem;
+            font-size: 0.68rem;
             color: #64748b;
+            margin-top: 1px;
         }
         .sub-green { color: #059669; font-weight: 600; }
         .sub-red { color: #dc2626; font-weight: 600; }
         /* White Chart Card Title */
         .chart-card-title {
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             font-weight: 700;
             color: #0f172a;
-            margin-bottom: 4px;
+            margin-bottom: 2px;
         }
         /* Ensure Markdown tables scroll horizontally instead of clipping */
         [data-testid="stMarkdownContainer"] table {
@@ -456,6 +526,17 @@ def _ensure_state() -> dict:
     return st.session_state["pipeline_state"]
 
 
+TOP_TABS = [
+    ("overview", "Overview"),
+    ("ingest", "Data Ingestion"),
+    ("sql", "SQL Workbench"),
+    ("recon", "Reconciliation"),
+    ("api", "API v2 Lab"),
+    ("rbac", "RBAC Manager"),
+    ("reports", "Audit Reports"),
+]
+
+
 def _render_sidebar(state: dict) -> None:
     with st.sidebar:
         st.markdown(
@@ -463,7 +544,6 @@ def _render_sidebar(state: dict) -> None:
             <div class="sidebar-brand">
               <div class="sidebar-logo">DRP</div>
               <div class="sidebar-name">DataHub Reconcile Pro</div>
-              <div class="sidebar-sub">Anaplan &amp; SQL Controls</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -477,9 +557,25 @@ def _render_sidebar(state: dict) -> None:
 
         st.markdown(
             f"""
+            <div class="sidebar-sparkline">
+              <svg viewBox="0 0 180 62" width="100%" height="56" xmlns="http://www.w3.org/2000/svg">
+                <rect x="8" y="42" width="14" height="16" rx="2.5" fill="#e2e8f0"/>
+                <rect x="28" y="37" width="14" height="21" rx="2.5" fill="#dbeafe"/>
+                <rect x="48" y="31" width="14" height="27" rx="2.5" fill="#dbeafe"/>
+                <rect x="68" y="27" width="14" height="31" rx="2.5" fill="#bfdbfe"/>
+                <rect x="88" y="33" width="14" height="25" rx="2.5" fill="#bfdbfe"/>
+                <rect x="108" y="23" width="14" height="35" rx="2.5" fill="#93c5fd"/>
+                <rect x="128" y="18" width="14" height="40" rx="2.5" fill="#93c5fd"/>
+                <rect x="148" y="13" width="14" height="45" rx="2.5" fill="#60a5fa"/>
+                <polyline points="14,35 35,30 55,23 75,18 95,24 115,15 135,10 155,5"
+                  fill="none" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline points="150,5 155,5 155,10"
+                  fill="none" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
             <div class="sidebar-status">
               <div><span class="status-dot"></span><strong>System Online</strong></div>
-              <div style="margin-top:4px;">Last Sync: {html.escape(state['last_run_utc'])}</div>
+              <div style="margin-top:3px;">Last Sync:<br/>{html.escape(state['last_run_utc'])}</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -492,25 +588,40 @@ def _render_main_header(state: dict) -> None:
     pill_cls = "soft-pill soft-pill-green" if open_issues == 0 else "soft-pill soft-pill-amber"
     pill_txt = "● All Controls Passed" if open_issues == 0 else f"● {open_issues} Open Exceptions"
 
-    page_label = dict(NAV_PAGES).get(st.session_state["active_page"], "Overview")
     st.markdown(
         f"""
-        <div class="minimal-header">
-          <div>
-            <div class="minimal-kicker">Workspace &rsaquo; {html.escape(page_label)}</div>
-            <h1 class="minimal-title">DataHub Reconcile Pro</h1>
-            <div class="minimal-sub">Anaplan Connected Planning &bull; SQL Data Engineering &bull; Controls Console</div>
-          </div>
-          <div class="header-right">
-            <span class="{pill_cls}">{pill_txt}</span>
-            <span class="soft-pill">Match Rate: {kpis.match_rate_pct:.1f}%</span>
-            <span class="soft-pill">Last Sync: {html.escape(state['last_run_utc'])}</span>
-            <span class="avatar-badge">MG</span>
+        <div class="minimal-header-card">
+          <div class="header-top-row">
+            <div>
+              <h1 class="minimal-title">DataHub Reconcile Pro</h1>
+              <div class="minimal-sub">Anaplan Connected Planning &bull; SQL Data Engineering &bull; Controls Console</div>
+            </div>
+            <div class="header-right-col">
+              <div class="header-icons-row">
+                <span class="bell-icon" title="Controls Alerts">🔔</span>
+                <span class="avatar-badge">MG</span>
+              </div>
+              <div class="header-pills-row">
+                <span class="{pill_cls}">{pill_txt}</span>
+                <span class="soft-pill">Match Rate: {kpis.match_rate_pct:.1f}%</span>
+                <span class="soft-pill soft-pill-violet">🕒 Last Sync: {html.escape(state['last_run_utc'])}</span>
+              </div>
+            </div>
           </div>
         </div>
         """,
         unsafe_allow_html=True,
     )
+
+    with st.container(key="top_tabs_nav"):
+        tab_cols = st.columns([0.85, 1.15, 1.25, 1.15, 0.95, 1.15, 1.1], gap="small")
+        for col, (page_key, short_label) in zip(tab_cols, TOP_TABS):
+            with col:
+                t_type = "primary" if st.session_state["active_page"] == page_key else "secondary"
+                if st.button(short_label, key=f"top_tab_{page_key}", type=t_type, use_container_width=True):
+                    st.session_state["active_page"] = page_key
+                    st.rerun()
+
     _render_flash()
 
 
@@ -538,29 +649,30 @@ def _render_overview_page(state: dict) -> None:
     access_df = state["access_df"]
     error_dump_df = state["error_dump_df"]
 
-    c1, c2, c3, c4, c5 = st.columns([1.28, 1.2, 0.88, 0.82, 1.02], vertical_alignment="bottom")
-    with c1:
-        regions = ["All Regions", *sorted(recon_df["region_code"].unique().tolist())]
-        sel_region = st.selectbox("Region", options=regions)
-    with c2:
-        months = ["All Months", *sorted(recon_df["fiscal_month"].unique().tolist())]
-        sel_month = st.selectbox("Fiscal Month", options=months)
-    with c3:
-        new_tol = st.number_input(
-            "Tolerance ($)",
-            min_value=0.0,
-            max_value=500.0,
-            step=1.0,
-            key="overview_tolerance_input",
-        )
-    with c4:
-        if st.button("▶ Sync", type="primary", use_container_width=True):
-            st.session_state["tolerance_usd"] = float(new_tol)
-            _run_interactive_sync(tolerance_usd=float(new_tol))
-            _set_flash("success", f"Pipeline synced with tolerance ±${float(new_tol):.2f}.")
-            st.rerun()
-    with c5:
-        st.button("🔄 Reset", use_container_width=True, on_click=_reset_demo_callback)
+    with st.container(key="overview_filter_bar", border=True):
+        c1, c2, c3, c4, c5 = st.columns([1.2, 1.15, 0.92, 1.0, 0.78], vertical_alignment="bottom", gap="small")
+        with c1:
+            regions = ["All Regions", *sorted(recon_df["region_code"].unique().tolist())]
+            sel_region = st.selectbox("Region", options=regions)
+        with c2:
+            months = ["All Months", *sorted(recon_df["fiscal_month"].unique().tolist())]
+            sel_month = st.selectbox("Fiscal Month", options=months)
+        with c3:
+            new_tol = st.number_input(
+                "Tolerance ($)",
+                min_value=0.0,
+                max_value=500.0,
+                step=1.0,
+                key="overview_tolerance_input",
+            )
+        with c4:
+            if st.button("▶ Re-Run Sync", type="primary", use_container_width=True):
+                st.session_state["tolerance_usd"] = float(new_tol)
+                _run_interactive_sync(tolerance_usd=float(new_tol))
+                _set_flash("success", f"Pipeline synced with tolerance ±${float(new_tol):.2f}.")
+                st.rerun()
+        with c5:
+            st.button("🔄 Reset", use_container_width=True, on_click=_reset_demo_callback)
 
     filtered = recon_df.copy()
     if sel_region != "All Regions":
@@ -582,32 +694,32 @@ def _render_overview_page(state: dict) -> None:
           <div class="kpi-pastel kpi-blue">
             <div class="kpi-icon ico-blue">🗄️</div>
             <div>
-              <div class="kpi-lbl">Source SQL Truth</div>
               <div class="kpi-num">${sql_tot:,.2f}</div>
-              <div class="kpi-sub">↑ {total_n} audited keys</div>
+              <div class="kpi-lbl">Source SQL Truth</div>
+              <div class="kpi-sub">↑ {total_n} audited accounts</div>
             </div>
           </div>
           <div class="kpi-pastel kpi-mint">
             <div class="kpi-icon ico-mint">📈</div>
             <div>
-              <div class="kpi-lbl">Anaplan Spoke Total</div>
               <div class="kpi-num">${ana_tot:,.2f}</div>
-              <div class="kpi-sub"><span class="sub-green">● REST API v2.0</span></div>
+              <div class="kpi-lbl">Anaplan Spoke Total</div>
+              <div class="kpi-sub"><span class="sub-green">↑ REST API v2.0</span></div>
             </div>
           </div>
           <div class="kpi-pastel kpi-violet">
             <div class="kpi-icon ico-violet">⚖️</div>
             <div>
-              <div class="kpi-lbl">Net Variance</div>
               <div class="kpi-num">${net_var:+,.2f}</div>
-              <div class="kpi-sub"><span class="{var_sub_cls}">{match_pct:.1f}% matched ({matched_n}/{total_n})</span></div>
+              <div class="kpi-lbl">Net Variance</div>
+              <div class="kpi-sub"><span class="{var_sub_cls}">↓ {match_pct:.1f}% matched</span></div>
             </div>
           </div>
           <div class="kpi-pastel kpi-amber">
             <div class="kpi-icon ico-amber">🛡️</div>
             <div>
-              <div class="kpi-lbl">Governance Gates</div>
               <div class="kpi-num">{len(quarantine_df)} / {len(error_dump_df)} / {state['kpis'].access_violations_count}</div>
+              <div class="kpi-lbl">Governance Gates</div>
               <div class="kpi-sub">SQL • Dumps • RBAC</div>
             </div>
           </div>
@@ -616,28 +728,26 @@ def _render_overview_page(state: dict) -> None:
         unsafe_allow_html=True,
     )
 
-    row1_c1, row1_c2 = st.columns(2, gap="medium")
-    with row1_c1:
+    ch1, ch2, ch3 = st.columns([1.05, 0.78, 1.17], gap="small")
+    with ch1:
         with st.container(border=True):
-            st.markdown('<div class="chart-card-title">Regional SQL vs. Anaplan Spoke</div>', unsafe_allow_html=True)
+            st.markdown('<div class="chart-card-title">Regional SQL vs. Anaplan Spoke Rollup</div>', unsafe_allow_html=True)
             st.plotly_chart(build_plotly_regional_rollup_figure(filtered), use_container_width=True)
-    with row1_c2:
+    with ch2:
         with st.container(border=True):
             st.markdown('<div class="chart-card-title">Net Variance ($)</div>', unsafe_allow_html=True)
             st.plotly_chart(build_plotly_variance_figure(filtered), use_container_width=True)
-
-    row2_c1, row2_c2 = st.columns(2, gap="medium")
-    with row2_c1:
+    with ch3:
         with st.container(border=True):
             st.markdown('<div class="chart-card-title">GL Account Breakdown (Revenue vs. OpEx)</div>', unsafe_allow_html=True)
             st.plotly_chart(build_plotly_account_breakdown_figure(filtered), use_container_width=True)
-    with row2_c2:
-        with st.container(border=True):
-            st.markdown('<div class="chart-card-title">Control Gate Outcomes Summary</div>', unsafe_allow_html=True)
-            st.plotly_chart(
-                build_plotly_dq_breakdown_figure(filtered, quarantine_df, access_df),
-                use_container_width=True,
-            )
+
+    with st.container(border=True):
+        st.markdown('<div class="chart-card-title">Control Gate Outcomes Summary</div>', unsafe_allow_html=True)
+        st.plotly_chart(
+            build_plotly_dq_breakdown_figure(filtered, quarantine_df, access_df),
+            use_container_width=True,
+        )
 
 
 def _render_ingestion_page(state: dict) -> None:
